@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Add Student
+{% endblock %}
+
+{% block content %}
+
+<h1 class="page-title">
+    Add Student
+</h1>
+
+<div class="form-container">
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button
+            type="submit"
+            class="submit-btn">
+
+            Add Student
+
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

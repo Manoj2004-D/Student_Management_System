@@ -1,0 +1,147 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Students
+{% endblock %}
+
+{% block content %}
+
+<h1 class="page-title">
+    Students
+</h1>
+
+<div class="top-bar">
+
+    <a
+       href="{% url 'add_student' %}"
+       class="add-btn">
+
+       Add Student
+
+    </a>
+
+</div>
+
+
+<div class="search-section">
+
+<form method="GET">
+
+<input
+type="text"
+name="search"
+value="{{ search_query }}"
+placeholder="Search Student..."
+class="search-box">
+
+<select name="department">
+
+<option value="">
+All Departments
+</option>
+
+{% for dept in departments %}
+
+<option
+value="{{ dept.id }}"
+
+{% if selected_department == dept.id|stringformat:"s" %}
+selected
+{% endif %}>
+
+{{ dept.name }}
+
+</option>
+
+{% endfor %}
+
+</select>
+
+<button
+type="submit"
+class="add-btn">
+
+Search
+
+</button>
+
+</form>
+
+</div>
+
+<table class="student-table">
+
+    <thead>
+
+        <tr>
+
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Age</th>
+            <th>Department</th>
+            <th>Actions</th>
+
+        </tr>
+
+    </thead>
+
+<tbody>
+
+{% for student in students %}
+
+<tr>
+
+    <td>{{ student.id }}</td>
+
+    <td>{{ student.name }}</td>
+
+    <td>{{ student.email }}</td>
+
+    <td>{{ student.age }}</td>
+
+    <td>{{ student.department.name }}</td>
+
+    <td>
+
+<a
+href="{% url 'update_student' student.id %}"
+class="edit-btn">
+
+Edit
+
+</a>
+
+<a
+href="{% url 'delete_student' student.id %}"
+class="delete-btn">
+
+Delete
+
+</a>
+
+        
+
+        
+
+    </td>
+
+</tr>
+
+{% empty %}
+
+<tr>
+
+    <td colspan="6" style="text-align:center;">
+        No Students Found
+    </td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+{% endblock %}
